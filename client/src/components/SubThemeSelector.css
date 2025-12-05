@@ -1,0 +1,60 @@
+.sub-theme-selector {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 10px;
+    background-color: #333;
+    border-bottom: 2px solid #555;
+    flex-shrink: 0;
+}
+.tabs {
+    display: flex;
+    gap: 5px;
+    flex-grow: 1;
+    justify-content: center;
+}
+.tab-item {
+    padding: 8px 15px;
+    border: 1px solid #666;
+    background-color: #444;
+    color: white;
+    cursor: pointer;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.tab-item.active {
+    background-color: #228B22;
+    border-color: #3cb371;
+    font-weight: bold;
+}
+.arrow {
+    padding: 8px;
+    background-color: #444;
+    border: 1px solid #666;
+    color: white;
+    cursor: pointer;
+}
+.weight-display {
+    font-style: italic;
+    color: #ccc;
+    margin: 0 20px;
+}
+.status-indicator {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    border: 1px solid rgba(0,0,0,0.3);
+}
+.status-indicator.status-placed {
+    background-color: #28a745;
+}
+.status-indicator.status-unplaced {
+    background-color: #dc3545;
+}
+.status-indicator.status-unclassified {
+    background-color: #6c757d;
+}

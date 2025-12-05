@@ -1,0 +1,26 @@
+# Utiliser une image Node.js officielle comme base
+FROM node:18-alpine
+
+# Définir le répertoire de travail
+WORKDIR /app
+
+# Copier les fichiers de dépendances en premier pour optimiser le cache Docker
+COPY package*.json ./
+
+# Installer les dépendances en tant que root
+RUN npm install
+
+# Copier le reste des fichiers de l'application
+COPY . .
+
+# === LA LIGNE QUI CHANGE TOUT (ENCORE) ===
+# Définit la variable d'environnement POUR TOUTES les commandes qui suivront.
+# Ceci remplace notre script start-react.sh.
+ENV WATCHPACK_POLLING=true
+
+# Exposer le port
+EXPOSE 3000
+
+# La commande pour lancer le serveur de développement
+# On revient à la commande npm standard.
+CMD ["npm", "start"]
